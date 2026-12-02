@@ -19,21 +19,28 @@
         </a>
 
         <nav class="nav-links">
-          <a href="#featured">精选实验</a>
+          <a href="#featured">最新上线</a>
           <a href="#library">课程库</a>
           <a href="#usage">课堂用法</a>
           <a href="#about">关于与许可</a>
         </nav>
 
         <div class="nav-actions">
+          <span class="nav-author-pill">
+            <span class="nav-author-avatar">铜</span>
+            <span>铜匠十点睡觉</span>
+          </span>
           <a
             href="https://github.com/smithjohn78390/tongjiang-lab"
             target="_blank"
             rel="noopener"
-            class="btn btn-outline btn-sm"
+            class="btn btn-dark-glass btn-sm"
           >
-            GitHub 开源仓库
+            GitHub
           </a>
+          <button id="btn-share" type="button" class="btn btn-primary btn-sm">
+            分享
+          </button>
         </div>
       </div>
     </header>
@@ -43,100 +50,244 @@
         <div class="container">
           <div class="hero-grid">
             <div>
-              <div class="hero-badge">
-                开源 3D 科学课堂 · 人教版（2019）· CC BY-NC 4.0
+              <div class="hero-eyebrow">
+                TONGJIANG LAB · OPEN-SOURCE 3D SCIENCE
               </div>
               <h1 class="hero-title">
-                把课本里看不见的过程，<br />做成能动手的 3D 实验
+                把课本里看不见的过程，<br />
+                做成能动手的 <span class="accent">3D 实验</span>
               </h1>
               <p class="hero-desc">
-                覆盖高中物理、化学、生物、地理四大学科。每门课都是独立单文件
-                HTML，自带 3D 交互场景、常驻中控台、主线问题与步骤条，断网、投影、电子白板都能直接上课。
+                对齐中国高中课标与人教版教材，物理、化学、生物、地理四科。每门课是一个能拖、能调、能剖开看的
+                3D 世界，断网也能投屏上课。
               </p>
-              <div class="hero-cta">
-                <a href="#library" class="btn btn-primary">浏览全部课程</a>
-                <a href="#usage" class="btn btn-outline">查看课堂用法</a>
+
+              <div class="hero-pills">
+                <span class="hero-pill"
+                  ><strong id="stat-total">54</strong> 门已上线</span
+                >
+                <span class="hero-pill"><strong>4</strong> 学科</span>
+                <span class="hero-pill">永久免费</span>
+                <span class="hero-pill">CC BY-NC 4.0</span>
               </div>
-              <div class="hero-stats">
-                <span><strong id="stat-total">54</strong> 门 3D 实验课</span>
-                <span><strong>4</strong> 门主要学科</span>
-                <span><strong>~1 MB</strong> 单文件离线可用</span>
+
+              <div class="hero-cta">
+                <a href="#library" class="btn btn-primary">▶ 开始上课</a>
+                <a
+                  href="https://github.com/smithjohn78390/tongjiang-lab"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-dark-glass"
+                  >GitHub 开源仓库</a
+                >
+              </div>
+
+              <div class="hero-author-row">
+                <span class="nav-author-pill">
+                  <span class="nav-author-avatar">铜</span>
+                  <span>铜匠十点睡觉 出品</span>
+                </span>
+                <a
+                  href="https://x.com/CopperForgeAI"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-dark-glass btn-sm"
+                  >𝕏 关注</a
+                >
               </div>
             </div>
 
-            <div class="hero-preview">
-              <div class="hero-preview-bar">
-                <span class="preview-live-dot">实时 3D 互动预览</span>
-                <div class="preview-controls">
-                  <select
-                    id="preview-select"
-                    class="preview-select"
-                    aria-label="切换预览课程"
-                  ></select>
-                  <a
-                    id="preview-open"
-                    href="course.html?slug=circulation-step"
-                    class="btn btn-primary btn-sm"
-                    style="padding: 4px 10px; font-size: 12px"
-                  >
-                    进入课堂
-                  </a>
-                </div>
+            <div class="hero-widget">
+              <div class="widget-canvas-wrap" id="sim-wrap">
+                <canvas id="sim-canvas"></canvas>
+                <div class="widget-live-badge">实时 3D</div>
+                <div class="widget-hint">拖动旋转 · 这是真的 3D，不是视频</div>
               </div>
-              <div class="hero-preview-frame-wrap">
-                <iframe
-                  id="hero-iframe"
-                  src="courses/circulation-step.html"
-                  title="3D 实验预览"
-                  loading="lazy"
-                  allow="fullscreen"
-                ></iframe>
+
+              <div class="widget-controls">
+                <div class="widget-title">
+                  试一试 · 带电粒子在匀强磁场中的运动
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>磁感应强度 B</span>
+                    <strong id="val-b">0.50 T</strong>
+                  </div>
+                  <input
+                    id="range-b"
+                    type="range"
+                    min="0.20"
+                    max="1.20"
+                    step="0.05"
+                    value="0.50"
+                  />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>粒子速度 v</span>
+                    <strong id="val-v">2.0 × 10⁶ m/s</strong>
+                  </div>
+                  <input
+                    id="range-v"
+                    type="range"
+                    min="0.8"
+                    max="4.0"
+                    step="0.1"
+                    value="2.0"
+                  />
+                </div>
+
+                <div class="charge-toggle">
+                  <button
+                    id="btn-proton"
+                    type="button"
+                    class="charge-btn active"
+                  >
+                    质子 +e
+                  </button>
+                  <button id="btn-antiproton" type="button" class="charge-btn">
+                    反质子 -e
+                  </button>
+                </div>
+
+                <div class="readout-grid">
+                  <div class="readout-box">
+                    <div class="readout-name">轨道半径 r = mv / qB</div>
+                    <div class="readout-val">
+                      <span id="out-r" style="font-size: 17px; color: #f8fafc"
+                        >4.2</span
+                      >
+                      <span>cm</span>
+                    </div>
+                  </div>
+                  <div class="readout-box">
+                    <div class="readout-name">周期 T = 2πm / qB</div>
+                    <div class="readout-val">
+                      <span id="out-t" style="font-size: 17px; color: #f8fafc"
+                        >131</span
+                      >
+                      <span>ns</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="widget-note">
+                  改 v：半径跟着变，周期不变。改 B：半径和周期一起变。
+                </div>
+
+                <div class="widget-legend">
+                  <span style="color: #38bdf8">— 速度 v</span>
+                  <span style="color: #f472b6">— 洛伦兹力 F</span>
+                  <span style="color: #60a5fa">— 磁场 B</span>
+                </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
+      <section class="subject-overlap-wrap">
+        <div class="container">
           <div class="subject-strip">
             <button class="subject-card" data-jump-subject="phys">
-              <div class="subject-card-top">
-                <span class="subject-tag subj-phys">PHYSICS</span>
-                <span class="subject-card-count" id="card-count-phys">10 门</span>
+              <div class="subject-card-content">
+                <div>
+                  <div class="subject-eyebrow" style="color: var(--phys)">
+                    PHYSICS
+                  </div>
+                  <div class="subject-card-title">物理</div>
+                  <div class="subject-card-desc">
+                    从力与运动到电磁场，把公式变成看得见的过程。
+                  </div>
+                </div>
+                <div
+                  class="subject-card-link"
+                  style="color: var(--phys)"
+                  id="card-count-phys"
+                >
+                  10 门已上线 →
+                </div>
               </div>
-              <div class="subject-card-title">物理</div>
-              <div class="subject-card-desc">
-                光电效应、电磁感应、力学探究与微观分子运动可视化
+              <div class="subject-card-thumb">
+                <img
+                  src="covers/current-field-step.webp"
+                  alt="物理"
+                  loading="lazy"
+                />
               </div>
             </button>
 
             <button class="subject-card" data-jump-subject="chem">
-              <div class="subject-card-top">
-                <span class="subject-tag subj-chem">CHEMISTRY</span>
-                <span class="subject-card-count" id="card-count-chem">25 门</span>
+              <div class="subject-card-content">
+                <div>
+                  <div class="subject-eyebrow" style="color: var(--chem)">
+                    CHEMISTRY
+                  </div>
+                  <div class="subject-card-title">化学</div>
+                  <div class="subject-card-desc">
+                    从分子模型到化工流程，反应条件随手可调。
+                  </div>
+                </div>
+                <div
+                  class="subject-card-link"
+                  style="color: var(--chem)"
+                  id="card-count-chem"
+                >
+                  25 门已上线 →
+                </div>
               </div>
-              <div class="subject-card-title">化学</div>
-              <div class="subject-card-desc">
-                合成氨等工业流程、电化学原理、滴定与典型实验现象
+              <div class="subject-card-thumb">
+                <img src="covers/haber-step.webp" alt="化学" loading="lazy" />
               </div>
             </button>
 
             <button class="subject-card" data-jump-subject="bio">
-              <div class="subject-card-top">
-                <span class="subject-tag subj-bio">BIOLOGY</span>
-                <span class="subject-card-count" id="card-count-bio">5 门</span>
+              <div class="subject-card-content">
+                <div>
+                  <div class="subject-eyebrow" style="color: var(--bio)">
+                    BIOLOGY
+                  </div>
+                  <div class="subject-card-title">生物</div>
+                  <div class="subject-card-desc">
+                    细胞、分子与神经冲动，看清结构怎样决定功能。
+                  </div>
+                </div>
+                <div
+                  class="subject-card-link"
+                  style="color: var(--bio)"
+                  id="card-count-bio"
+                >
+                  5 门已上线 →
+                </div>
               </div>
-              <div class="subject-card-title">生物</div>
-              <div class="subject-card-desc">
-                跨膜运输、质壁分离、神经冲动传导与有丝分裂动态过程
+              <div class="subject-card-thumb">
+                <img src="covers/mitosis-step.webp" alt="生物" loading="lazy" />
               </div>
             </button>
 
             <button class="subject-card" data-jump-subject="geo">
-              <div class="subject-card-top">
-                <span class="subject-tag subj-geo">GEOGRAPHY</span>
-                <span class="subject-card-count" id="card-count-geo">14 门</span>
+              <div class="subject-card-content">
+                <div>
+                  <div class="subject-eyebrow" style="color: var(--geo)">
+                    GEOGRAPHY
+                  </div>
+                  <div class="subject-card-title">地理</div>
+                  <div class="subject-card-desc">
+                    地球运动、大气与地貌，用一块会变化的沙盘讲透。
+                  </div>
+                </div>
+                <div
+                  class="subject-card-link"
+                  style="color: var(--geo)"
+                  id="card-count-geo"
+                >
+                  14 门已上线 →
+                </div>
               </div>
-              <div class="subject-card-title">地理</div>
-              <div class="subject-card-desc">
-                三圈环流、洋流、厄尔尼诺、水循环与地貌演变的 3D 沙盘
+              <div class="subject-card-thumb">
+                <img src="covers/river-step.webp" alt="地理" loading="lazy" />
               </div>
             </button>
           </div>
@@ -147,20 +298,17 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow">FEATURED</div>
-              <h2 class="section-title">精选 3D 实验</h2>
-              <p class="section-subtitle">
-                覆盖原理演示、工业流程与探究实验，点开即用
-              </p>
+              <div class="section-eyebrow">NEW · 最新上线</div>
+              <h2 class="section-title">精选 3D 交互课堂</h2>
             </div>
           </div>
-          <div id="featured-grid" class="featured-grid"></div>
+          <div id="bento-grid" class="bento-grid"></div>
         </div>
       </section>
 
       <section id="library" class="section" style="padding-top: 12px">
         <div class="container">
-          <div class="section-header">
+          <div class="library-head">
             <div>
               <div class="section-eyebrow">LIBRARY</div>
               <h2 class="section-title">课程库</h2>
@@ -168,36 +316,39 @@
                 正在加载课程目录…
               </p>
             </div>
-          </div>
-
-          <div class="toolbar">
-            <div class="tabs" id="subject-tabs">
-              <button class="tab-btn active" data-subject="all">
-                全部 <span id="tab-count-all">54</span>
-              </button>
-              <button class="tab-btn" data-subject="phys">
-                物理 <span id="tab-count-phys">10</span>
-              </button>
-              <button class="tab-btn" data-subject="chem">
-                化学 <span id="tab-count-chem">25</span>
-              </button>
-              <button class="tab-btn" data-subject="bio">
-                生物 <span id="tab-count-bio">5</span>
-              </button>
-              <button class="tab-btn" data-subject="geo">
-                地理 <span id="tab-count-geo">14</span>
-              </button>
-            </div>
 
             <div class="search-box">
               <span class="search-icon">🔍</span>
               <input
                 id="search-input"
                 type="search"
-                placeholder="搜索课名、知识点、教材章节…"
+                placeholder="搜索课名、知识点或教材章节…"
                 autocomplete="off"
               />
+              <span class="search-kbd">/</span>
             </div>
+          </div>
+
+          <div class="tabs" id="subject-tabs">
+            <button class="tab-btn active" data-subject="all">
+              全部 <span id="tab-count-all">54</span>
+            </button>
+            <button class="tab-btn" data-subject="phys">
+              <span class="tab-dot" style="background: var(--phys)"></span>
+              物理 <span id="tab-count-phys">10</span>
+            </button>
+            <button class="tab-btn" data-subject="chem">
+              <span class="tab-dot" style="background: var(--chem)"></span>
+              化学 <span id="tab-count-chem">25</span>
+            </button>
+            <button class="tab-btn" data-subject="bio">
+              <span class="tab-dot" style="background: var(--bio)"></span>
+              生物 <span id="tab-count-bio">5</span>
+            </button>
+            <button class="tab-btn" data-subject="geo">
+              <span class="tab-dot" style="background: var(--geo)"></span>
+              地理 <span id="tab-count-geo">14</span>
+            </button>
           </div>
 
           <div id="course-grid" class="course-grid"></div>
@@ -226,7 +377,7 @@
             <div class="usage-card">
               <h3>2. 离线单文件运行</h3>
               <p>
-                每门课都是约 1 MB 的独立 HTML 文件。在课程页点击「下载
+                每门课都是约 1 MB 的独立 HTML 文件。在课程页点击「下载单文件
                 HTML」，保存到 U 盘后用 Chrome / Edge 双击即可断网运行。
               </p>
             </div>
@@ -243,12 +394,8 @@
     <footer id="about" class="footer">
       <div class="container footer-inner">
         <div>
-          <strong>铜匠实验室（Tongjiang Lab）</strong> ·
-          课件、封面与目录按
-          <a
-            href="LICENSE"
-            target="_blank"
-            style="text-decoration: underline"
+          <strong>铜匠实验室（Tongjiang Lab）</strong> · 课件、封面与目录按
+          <a href="LICENSE" target="_blank" style="text-decoration: underline"
             >CC BY-NC 4.0</a
           >
           授权：可免费使用、分享和修改，须署名「铜匠实验室（https://lab.tongjiang.app）」，不得用于商业用途。
@@ -263,6 +410,8 @@
       </div>
     </footer>
 
+    <div id="toast" class="toast">已复制到剪贴板</div>
+
     <script>
       const SUBJECT_META = {
         phys: { label: "物理", cls: "subj-phys" },
@@ -271,26 +420,51 @@
         geo: { label: "地理", cls: "subj-geo" },
       };
 
-      const HERO_SAMPLES = [
+      const BENTO_SLUGS = [
         "circulation-step",
-        "photoelectric-step",
-        "haber-step",
-        "impulse-step",
+        "enzyme-step",
+        "electrolysis-step",
       ];
-
-      const FEATURED_SLUGS = ["circulation-step", "electrolysis-step"];
 
       let allCourses = [];
       let activeSubject = "all";
       let searchQuery = "";
 
       const courseGrid = document.getElementById("course-grid");
-      const featuredGrid = document.getElementById("featured-grid");
+      const bentoGrid = document.getElementById("bento-grid");
       const libraryStatus = document.getElementById("library-status");
       const searchInput = document.getElementById("search-input");
-      const previewSelect = document.getElementById("preview-select");
-      const heroIframe = document.getElementById("hero-iframe");
-      const previewOpen = document.getElementById("preview-open");
+      const toast = document.getElementById("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      document
+        .getElementById("btn-share")
+        .addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            showToast("已复制网站链接，可分享给老师和同学");
+          } catch {
+            showToast("请复制浏览器地址栏链接分享");
+          }
+        });
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "/" &&
+          document.activeElement !== searchInput &&
+          !e.metaKey &&
+          !e.ctrlKey
+        ) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
 
       function escapeHtml(str) {
         return String(str)
@@ -310,70 +484,33 @@
           const tabEl = document.getElementById(`tab-count-${key}`);
           if (tabEl) tabEl.textContent = counts[key];
           const cardEl = document.getElementById(`card-count-${key}`);
-          if (cardEl) cardEl.textContent = `${counts[key]} 门`;
+          if (cardEl) cardEl.textContent = `${counts[key]} 门已上线 →`;
         }
       }
 
-      function renderPreviewSelector(courses) {
-        const sampleCourses = HERO_SAMPLES.map((slug) =>
+      function renderBento(courses) {
+        const list = BENTO_SLUGS.map((slug) =>
           courses.find((c) => c.slug === slug)
         ).filter(Boolean);
+        const items = list.length >= 3 ? list : courses.slice(0, 3);
 
-        const list = sampleCourses.length ? sampleCourses : courses.slice(0, 4);
-        previewSelect.innerHTML = list
-          .map(
-            (c) =>
-              `<option value="${escapeHtml(c.slug)}">${escapeHtml(
-                SUBJECT_META[c.subject]?.label || c.subject
-              )} · ${escapeHtml(c.title)}</option>`
-          )
-          .join("");
-
-        if (list[0]) {
-          heroIframe.src = list[0].file;
-          previewOpen.href = `course.html?slug=${encodeURIComponent(list[0].slug)}`;
-        }
-
-        previewSelect.addEventListener("change", () => {
-          const slug = previewSelect.value;
-          const selected = courses.find((c) => c.slug === slug);
-          if (!selected) return;
-          heroIframe.src = selected.file;
-          previewOpen.href = `course.html?slug=${encodeURIComponent(slug)}`;
-        });
-      }
-
-      function renderFeatured(courses) {
-        const featured = FEATURED_SLUGS.map((slug) =>
-          courses.find((c) => c.slug === slug)
-        ).filter(Boolean);
-        const list = featured.length ? featured : courses.slice(0, 2);
-
-        featuredGrid.innerHTML = list
+        bentoGrid.innerHTML = items
           .map((c) => {
-            const meta = SUBJECT_META[c.subject] || { label: c.subject, cls: "" };
+            const meta = SUBJECT_META[c.subject] || {
+              label: c.subject,
+              cls: "",
+            };
             return `
-              <article class="featured-card">
-                <a class="featured-cover" href="course.html?slug=${encodeURIComponent(c.slug)}">
-                  <img src="${escapeHtml(c.cover)}" alt="${escapeHtml(c.title)}" loading="lazy" />
-                </a>
-                <div class="featured-body">
-                  <div>
-                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-                      <span class="subject-tag ${meta.cls}">${meta.label}</span>
-                      <span style="font-size:12px;color:var(--text-muted);font-weight:600;">${escapeHtml(c.type)} · ${c.steps.length} 步</span>
-                    </div>
-                    <h3 class="course-title" style="font-size:19px;margin-bottom:6px;">
-                      <a href="course.html?slug=${encodeURIComponent(c.slug)}">${escapeHtml(c.title)}</a>
-                    </h3>
-                    <p class="course-question">${escapeHtml(c.question)}</p>
-                  </div>
-                  <div style="display:flex;gap:8px;align-items:center;">
-                    <a class="btn btn-primary btn-sm" href="course.html?slug=${encodeURIComponent(c.slug)}">▶ 开始上课</a>
-                    <a class="btn btn-outline btn-sm" href="${escapeHtml(c.file)}" target="_blank">全屏打开</a>
-                  </div>
+              <a class="bento-card" href="course.html?slug=${encodeURIComponent(c.slug)}">
+                <img src="${escapeHtml(c.cover)}" alt="${escapeHtml(c.title)}" loading="lazy" />
+                <div class="bento-overlay"></div>
+                <div class="bento-body">
+                  <span class="subject-tag ${meta.cls}">${meta.label}</span>
+                  <h3 class="bento-title">${escapeHtml(c.title)}</h3>
+                  <p class="bento-question">${escapeHtml(c.question)}</p>
+                  <span class="bento-cta">开始上课 →</span>
                 </div>
-              </article>
+              </a>
             `;
           })
           .join("");
@@ -382,7 +519,8 @@
       function renderCourses() {
         const q = searchQuery.trim().toLowerCase();
         const filtered = allCourses.filter((c) => {
-          if (activeSubject !== "all" && c.subject !== activeSubject) return false;
+          if (activeSubject !== "all" && c.subject !== activeSubject)
+            return false;
           if (!q) return true;
           const haystack = [
             c.title,
@@ -397,7 +535,7 @@
           return haystack.includes(q);
         });
 
-        libraryStatus.textContent = `当前显示 ${filtered.length} / ${allCourses.length} 门课程 · 对齐人教版（2019）高中教材`;
+        libraryStatus.textContent = `${filtered.length} 门已上线，按人教版教材章节持续更新`;
 
         if (!filtered.length) {
           courseGrid.innerHTML = `
@@ -410,7 +548,10 @@
 
         courseGrid.innerHTML = filtered
           .map((c) => {
-            const meta = SUBJECT_META[c.subject] || { label: c.subject, cls: "" };
+            const meta = SUBJECT_META[c.subject] || {
+              label: c.subject,
+              cls: "",
+            };
             const textbook = (c.textbook && c.textbook[0]) || "";
             return `
               <article class="course-card">
@@ -428,19 +569,11 @@
                   <div class="course-textbook">${escapeHtml(textbook)}</div>
                   <p class="course-question">${escapeHtml(c.question)}</p>
                   <div class="course-footer">
-                    <span class="course-steps-meta">${c.steps.length} 个交互步骤</span>
-                    <div class="course-actions">
-                      <a
-                        class="btn btn-outline btn-sm"
-                        href="${escapeHtml(c.file)}"
-                        target="_blank"
-                        title="新标签页全屏打开"
-                      >全屏</a>
-                      <a
-                        class="btn btn-primary btn-sm"
-                        href="course.html?slug=${encodeURIComponent(c.slug)}"
-                      >▶ 开始上课</a>
-                    </div>
+                    <span class="course-steps-meta">${c.steps.length} 步 · ${escapeHtml(c.type)}</span>
+                    <a
+                      class="course-link-cta"
+                      href="course.html?slug=${encodeURIComponent(c.slug)}"
+                    >开始上课 →</a>
                   </div>
                 </div>
               </article>
@@ -466,7 +599,9 @@
       document.querySelectorAll("[data-jump-subject]").forEach((card) => {
         card.addEventListener("click", () => {
           setSubject(card.dataset.jumpSubject);
-          document.getElementById("library").scrollIntoView({ behavior: "smooth" });
+          document
+            .getElementById("library")
+            .scrollIntoView({ behavior: "smooth" });
         });
       });
 
@@ -483,14 +618,280 @@
         .then((data) => {
           allCourses = data;
           renderCounts(data);
-          renderPreviewSelector(data);
-          renderFeatured(data);
+          renderBento(data);
           renderCourses();
         })
         .catch((err) => {
           libraryStatus.textContent = `加载 catalog.json 失败：${err.message}`;
         });
+
+      /* Interactive 3D Charged Particle in Uniform Magnetic Field */
+      (function init3DSim() {
+        const canvas = document.getElementById("sim-canvas");
+        const wrap = document.getElementById("sim-wrap");
+        const ctx = canvas.getContext("2d");
+
+        const rangeB = document.getElementById("range-b");
+        const rangeV = document.getElementById("range-v");
+        const valB = document.getElementById("val-b");
+        const valV = document.getElementById("val-v");
+        const outR = document.getElementById("out-r");
+        const outT = document.getElementById("out-t");
+        const btnProton = document.getElementById("btn-proton");
+        const btnAntiproton = document.getElementById("btn-antiproton");
+
+        let B = 0.5;
+        let v = 2.0;
+        let charge = 1; // +1 proton, -1 antiproton
+        let yaw = 0.55;
+        let pitch = 0.44;
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let angle = 0;
+        const trail = [];
+
+        function updateReadouts() {
+          // Proton m/q = 1.044e-8 kg/C
+          const mq = 1.044e-8;
+          const rMeters = (mq * (v * 1e6)) / B;
+          const rCm = rMeters * 100;
+          const tNs = ((2 * Math.PI * mq) / B) * 1e9;
+          valB.textContent = `${B.toFixed(2)} T`;
+          valV.textContent = `${v.toFixed(1)} × 10⁶ m/s`;
+          outR.textContent = rCm.toFixed(1);
+          outT.textContent = Math.round(tNs);
+        }
+
+        rangeB.addEventListener("input", () => {
+          B = parseFloat(rangeB.value);
+          updateReadouts();
+        });
+        rangeV.addEventListener("input", () => {
+          v = parseFloat(rangeV.value);
+          updateReadouts();
+        });
+        btnProton.addEventListener("click", () => {
+          charge = 1;
+          btnProton.classList.add("active");
+          btnAntiproton.classList.remove("active");
+        });
+        btnAntiproton.addEventListener("click", () => {
+          charge = -1;
+          btnAntiproton.classList.add("active");
+          btnProton.classList.remove("active");
+        });
+
+        wrap.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          wrap.setPointerCapture(e.pointerId);
+        });
+        wrap.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          yaw += (e.clientX - lastX) * 0.008;
+          pitch = Math.max(
+            0.12,
+            Math.min(1.25, pitch + (e.clientY - lastY) * 0.008)
+          );
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        wrap.addEventListener("pointerup", () => (dragging = false));
+        wrap.addEventListener("pointercancel", () => (dragging = false));
+
+        function resize() {
+          const rect = wrap.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener("resize", resize);
+        resize();
+        updateReadouts();
+
+        function project(x, y, z, w, h) {
+          const cy = Math.cos(yaw),
+            sy = Math.sin(yaw);
+          const cp = Math.cos(pitch),
+            sp = Math.sin(pitch);
+
+          const x1 = x * cy - z * sy;
+          const z1 = x * sy + z * cy;
+          const y2 = y * cp - z1 * sp;
+          const z2 = y * sp + z1 * cp;
+
+          const fov = 420;
+          const dist = 420 + z2;
+          const scale = fov / Math.max(80, dist);
+          return {
+            x: w / 2 + x1 * scale,
+            y: h / 2 - y2 * scale,
+            scale,
+            depth: z2,
+          };
+        }
+
+        function drawArrow(p1, p2, color, width) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          const len = Math.hypot(dx, dy);
+          if (len < 6) return;
+          const ux = dx / len;
+          const uy = dy / len;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(p2.x, p2.y);
+          ctx.lineTo(p2.x - ux * 8 + uy * 4, p2.y - uy * 8 - ux * 4);
+          ctx.lineTo(p2.x - ux * 8 - uy * 4, p2.y - uy * 8 + ux * 4);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        let lastTime = performance.now();
+        function frame(now) {
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+
+          if (!dragging) {
+            yaw += dt * 0.14;
+          }
+
+          const rect = wrap.getBoundingClientRect();
+          const w = rect.width;
+          const h = rect.height;
+          ctx.clearRect(0, 0, w, h);
+
+          // Radius in visual units proportional to v / B
+          const rVis = Math.max(28, Math.min(115, 22 * (v / B)));
+          // Angular speed proportional to B
+          const omega = 2.6 * B * charge;
+          angle += omega * dt;
+
+          // Draw 3D magnetic field lines grid
+          const gridN = 2;
+          const spacing = 52;
+          for (let gx = -gridN; gx <= gridN; gx++) {
+            for (let gz = -gridN; gz <= gridN; gz++) {
+              const x = gx * spacing;
+              const z = gz * spacing;
+              const pBot = project(x, -85, z, w, h);
+              const pTop = project(x, 85, z, w, h);
+              ctx.strokeStyle = `rgba(96, 165, 250, ${0.14 + B * 0.15})`;
+              ctx.lineWidth = 1;
+              ctx.setLineDash([3, 4]);
+              ctx.beginPath();
+              ctx.moveTo(pBot.x, pBot.y);
+              ctx.lineTo(pTop.x, pTop.y);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              ctx.fillStyle = `rgba(56, 189, 248, ${0.35 + B * 0.35})`;
+              ctx.beginPath();
+              ctx.arc(pTop.x, pTop.y, 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Draw glowing orbit ring
+          const ringColor =
+            charge > 0 ? "rgba(56, 189, 248, 0.7)" : "rgba(244, 114, 182, 0.7)";
+          ctx.strokeStyle = ringColor;
+          ctx.lineWidth = 2;
+          ctx.shadowColor = charge > 0 ? "#38bdf8" : "#f472b6";
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          const steps = 64;
+          for (let i = 0; i <= steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            const p = project(
+              Math.cos(a) * rVis,
+              0,
+              Math.sin(a) * rVis,
+              w,
+              h
+            );
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          // Particle position
+          const px = Math.cos(angle) * rVis;
+          const pz = Math.sin(angle) * rVis;
+          trail.push({ x: px, z: pz });
+          if (trail.length > 24) trail.shift();
+
+          // Draw trail
+          for (let i = 1; i < trail.length; i++) {
+            const pA = project(trail[i - 1].x, 0, trail[i - 1].z, w, h);
+            const pB = project(trail[i].x, 0, trail[i].z, w, h);
+            const alpha = (i / trail.length) * 0.85;
+            ctx.strokeStyle =
+              charge > 0
+                ? `rgba(125, 211, 252, ${alpha})`
+                : `rgba(249, 168, 212, ${alpha})`;
+            ctx.lineWidth = 3 * (i / trail.length);
+            ctx.beginPath();
+            ctx.moveTo(pA.x, pA.y);
+            ctx.lineTo(pB.x, pB.y);
+            ctx.stroke();
+          }
+
+          // Velocity tangent & Lorentz force inward
+          const vxDir = -Math.sin(angle) * charge;
+          const vzDir = Math.cos(angle) * charge;
+          const vLen = 22 + v * 7;
+          const fLen = 20 + B * 16;
+
+          const pPart = project(px, 0, pz, w, h);
+          const pVel = project(px + vxDir * vLen, 0, pz + vzDir * vLen, w, h);
+          const pForce = project(
+            px - (px / rVis) * fLen,
+            0,
+            pz - (pz / rVis) * fLen,
+            w,
+            h
+          );
+
+          drawArrow(pPart, pVel, "#38bdf8", 2);
+          drawArrow(pPart, pForce, "#f472b6", 2);
+
+          // Glowing particle sphere
+          const grad = ctx.createRadialGradient(
+            pPart.x,
+            pPart.y,
+            1,
+            pPart.x,
+            pPart.y,
+            14
+          );
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(
+            0.35,
+            charge > 0 ? "rgba(56, 189, 248, 0.95)" : "rgba(244, 114, 182, 0.95)"
+          );
+          grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pPart.x, pPart.y, 14, 0, Math.PI * 2);
+          ctx.fill();
+
+          requestAnimationFrame(frame);
+        }
+
+        requestAnimationFrame(frame);
+      })();
     </script>
   </body>
 </html>
-
