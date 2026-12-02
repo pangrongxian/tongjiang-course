@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>课程播放 · 铜匠实验室</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="player-shell">
+    <header class="player-topbar">
+      <div class="player-title-group">
+        <a href="/index.html" class="btn btn-outline btn-sm">← 返回课程库</a>
+        <span id="course-subject" class="subject-tag">加载中</span>
+        <h1 id="course-title" class="player-title">正在加载课程…</h1>
+      </div>
+
+      <div class="player-actions">
+        <button id="btn-fullscreen" class="btn btn-outline btn-sm" type="button">
+          全屏演示
+        </button>
+        <a id="btn-raw" href="#" target="_blank" class="btn btn-outline btn-sm">
+          新窗口打开
+        </a>
+        <a id="btn-download" href="#" download class="btn btn-outline btn-sm">
+          下载单文件 HTML
+        </a>
+        <button id="btn-embed" class="btn btn-primary btn-sm" type="button">
+          复制嵌入代码
+        </button>
+      </div>
+    </header>
+
+    <section class="player-stage">
+      <div id="player-box" class="player-frame-box">
+        <iframe
+          id="course-iframe"
+          title="3D 实验课件"
+          allow="fullscreen"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="player-info">
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-card">
+            <h2>课程信息</h2>
+            <p
+              id="course-question"
+              style="margin: 0 0 14px; font-weight: 600; color: var(--text)"
+            ></p>
+            <div
+              id="course-textbook"
+              style="font-size: 13px; color: var(--text-secondary)"
+            ></div>
+          </div>
+
+          <div class="info-card">
+            <h2>课堂步骤导览</h2>
+            <ol id="course-steps" class="steps-list"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast">已复制到剪贴板</div>
+
+    <script>
+      const SUBJECT_META = {
+        phys: { label: "物理", cls: "subj-phys" },
+        chem: { label: "化学", cls: "subj-chem" },
+        bio: { label: "生物", cls: "subj-bio" },
+        geo: { label: "地理", cls: "subj-geo" },
+      };
+
+      const toast = document.getElementById("toast");
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function getSlug() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("slug")) return params.get("slug");
+        const match = window.location.pathname.match(/\/c\/([^/]+)/);
+        return match ? match[1] : "";
+      }
+
+      const slug = getSlug();
+      const iframe = document.getElementById("course-iframe");
+      const playerBox = document.getElementById("player-box");
+
+      document
+        .getElementById("btn-fullscreen")
+        .addEventListener("click", () => {
+          if (playerBox.requestFullscreen) {
+            playerBox.requestFullscreen();
+          }
+        });
+
+      fetch("/catalog.json")
+        .then((res) => res.json())
+        .then((courses) => {
+          const course = courses.find((c) => c.slug === slug) || courses[0];
+          if (!course) return;
+
+          document.title = `${course.title} · 铜匠实验室`;
+          const meta = SUBJECT_META[course.subject] || {
+            label: course.subject,
+            cls: "",
+          };
+
+          const subjEl = document.getElementById("course-subject");
+          subjEl.textContent = `${meta.label} · ${course.type}`;
+          subjEl.className = `subject-tag ${meta.cls}`;
+
+          document.getElementById("course-title").textContent = course.title;
+          document.getElementById("course-question").textContent =
+            `主线问题：${course.question}`;
+
+          document.getElementById("course-textbook").innerHTML = (
+            course.textbook || []
+          )
+            .map((t) => `<div style="margin-bottom:4px;">📖 ${t}</div>`)
+            .join("");
+
+          document.getElementById("course-steps").innerHTML = (
+            course.steps || []
+          )
+            .map(
+              (step, idx) =>
+                `<li class="step-chip"><span class="step-num">${idx + 1}</span><span>${step}</span></li>`
+            )
+            .join("");
+
+          const fileUrl = `/${course.file.replace(/^\/+/, "")}`;
+          iframe.src = fileUrl;
+          document.getElementById("btn-raw").href = fileUrl;
+          const dl = document.getElementById("btn-download");
+          dl.href = fileUrl;
+          dl.setAttribute("download", `${course.slug}.html`);
+
+          document
+            .getElementById("btn-embed")
+            .addEventListener("click", async () => {
+              const absUrl = new URL(fileUrl, window.location.origin).href;
+              const code = `<iframe src="${absUrl}" width="100%" style="aspect-ratio:16/9;border:0" allow="fullscreen"></iframe>`;
+              try {
+                await navigator.clipboard.writeText(code);
+                showToast("已复制 iframe 嵌入代码");
+              } catch {
+                showToast("复制失败，请手动复制地址");
+              }
+            });
+        });
+    </script>
+  </body>
+</html>

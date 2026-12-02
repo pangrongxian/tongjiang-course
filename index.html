@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>铜匠实验室 · 开源免费高中科学 3D 实验课件</title>
+    <meta
+      name="description"
+      content="免费、可交互的高中科学 3D 实验课件库，覆盖物理、化学、生物、地理四大学科，依据中国普通高中课程标准与人教版（2019）教材编写。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">铜</span>
+          <span>铜匠实验室 <span class="brand-sub">Tongjiang Lab</span></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#featured">精选实验</a>
+          <a href="#library">课程库</a>
+          <a href="#usage">课堂用法</a>
+          <a href="#about">关于与许可</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            href="https://github.com/smithjohn78390/tongjiang-lab"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline btn-sm"
+          >
+            GitHub 开源仓库
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-badge">
+                开源 3D 科学课堂 · 人教版（2019）· CC BY-NC 4.0
+              </div>
+              <h1 class="hero-title">
+                把课本里看不见的过程，<br />做成能动手的 3D 实验
+              </h1>
+              <p class="hero-desc">
+                覆盖高中物理、化学、生物、地理四大学科。每门课都是独立单文件
+                HTML，自带 3D 交互场景、常驻中控台、主线问题与步骤条，断网、投影、电子白板都能直接上课。
+              </p>
+              <div class="hero-cta">
+                <a href="#library" class="btn btn-primary">浏览全部课程</a>
+                <a href="#usage" class="btn btn-outline">查看课堂用法</a>
+              </div>
+              <div class="hero-stats">
+                <span><strong id="stat-total">54</strong> 门 3D 实验课</span>
+                <span><strong>4</strong> 门主要学科</span>
+                <span><strong>~1 MB</strong> 单文件离线可用</span>
+              </div>
+            </div>
+
+            <div class="hero-preview">
+              <div class="hero-preview-bar">
+                <span class="preview-live-dot">实时 3D 互动预览</span>
+                <div class="preview-controls">
+                  <select
+                    id="preview-select"
+                    class="preview-select"
+                    aria-label="切换预览课程"
+                  ></select>
+                  <a
+                    id="preview-open"
+                    href="course.html?slug=circulation-step"
+                    class="btn btn-primary btn-sm"
+                    style="padding: 4px 10px; font-size: 12px"
+                  >
+                    进入课堂
+                  </a>
+                </div>
+              </div>
+              <div class="hero-preview-frame-wrap">
+                <iframe
+                  id="hero-iframe"
+                  src="courses/circulation-step.html"
+                  title="3D 实验预览"
+                  loading="lazy"
+                  allow="fullscreen"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="subject-strip">
+            <button class="subject-card" data-jump-subject="phys">
+              <div class="subject-card-top">
+                <span class="subject-tag subj-phys">PHYSICS</span>
+                <span class="subject-card-count" id="card-count-phys">10 门</span>
+              </div>
+              <div class="subject-card-title">物理</div>
+              <div class="subject-card-desc">
+                光电效应、电磁感应、力学探究与微观分子运动可视化
+              </div>
+            </button>
+
+            <button class="subject-card" data-jump-subject="chem">
+              <div class="subject-card-top">
+                <span class="subject-tag subj-chem">CHEMISTRY</span>
+                <span class="subject-card-count" id="card-count-chem">25 门</span>
+              </div>
+              <div class="subject-card-title">化学</div>
+              <div class="subject-card-desc">
+                合成氨等工业流程、电化学原理、滴定与典型实验现象
+              </div>
+            </button>
+
+            <button class="subject-card" data-jump-subject="bio">
+              <div class="subject-card-top">
+                <span class="subject-tag subj-bio">BIOLOGY</span>
+                <span class="subject-card-count" id="card-count-bio">5 门</span>
+              </div>
+              <div class="subject-card-title">生物</div>
+              <div class="subject-card-desc">
+                跨膜运输、质壁分离、神经冲动传导与有丝分裂动态过程
+              </div>
+            </button>
+
+            <button class="subject-card" data-jump-subject="geo">
+              <div class="subject-card-top">
+                <span class="subject-tag subj-geo">GEOGRAPHY</span>
+                <span class="subject-card-count" id="card-count-geo">14 门</span>
+              </div>
+              <div class="subject-card-title">地理</div>
+              <div class="subject-card-desc">
+                三圈环流、洋流、厄尔尼诺、水循环与地貌演变的 3D 沙盘
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">FEATURED</div>
+              <h2 class="section-title">精选 3D 实验</h2>
+              <p class="section-subtitle">
+                覆盖原理演示、工业流程与探究实验，点开即用
+              </p>
+            </div>
+          </div>
+          <div id="featured-grid" class="featured-grid"></div>
+        </div>
+      </section>
+
+      <section id="library" class="section" style="padding-top: 12px">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">LIBRARY</div>
+              <h2 class="section-title">课程库</h2>
+              <p class="section-subtitle" id="library-status">
+                正在加载课程目录…
+              </p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="tabs" id="subject-tabs">
+              <button class="tab-btn active" data-subject="all">
+                全部 <span id="tab-count-all">54</span>
+              </button>
+              <button class="tab-btn" data-subject="phys">
+                物理 <span id="tab-count-phys">10</span>
+              </button>
+              <button class="tab-btn" data-subject="chem">
+                化学 <span id="tab-count-chem">25</span>
+              </button>
+              <button class="tab-btn" data-subject="bio">
+                生物 <span id="tab-count-bio">5</span>
+              </button>
+              <button class="tab-btn" data-subject="geo">
+                地理 <span id="tab-count-geo">14</span>
+              </button>
+            </div>
+
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="搜索课名、知识点、教材章节…"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div id="course-grid" class="course-grid"></div>
+        </div>
+      </section>
+
+      <section id="usage" class="section" style="padding-top: 12px">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">HOW TO USE</div>
+              <h2 class="section-title">课堂用法</h2>
+              <p class="section-subtitle">
+                无论教室是否有网络，都能稳定演示或让学生自主操作
+              </p>
+            </div>
+          </div>
+
+          <div class="usage-grid">
+            <div class="usage-card">
+              <h3>1. 在线直接上课</h3>
+              <p>
+                点击任意课程卡片的「开始上课」，进入带步骤引导和全屏切换的课堂视图；老师按中控台「下一步」即可从头讲到尾。
+              </p>
+            </div>
+            <div class="usage-card">
+              <h3>2. 离线单文件运行</h3>
+              <p>
+                每门课都是约 1 MB 的独立 HTML 文件。在课程页点击「下载
+                HTML」，保存到 U 盘后用 Chrome / Edge 双击即可断网运行。
+              </p>
+            </div>
+            <div class="usage-card">
+              <h3>3. 嵌入教案或网页</h3>
+              <p>可将任意课程直接嵌入教学平台或网页教案中：</p>
+              <pre class="code-snippet"><code>&lt;iframe src="courses/haber-step.html" width="100%" style="aspect-ratio:16/9;border:0" allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="about" class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>铜匠实验室（Tongjiang Lab）</strong> ·
+          课件、封面与目录按
+          <a
+            href="LICENSE"
+            target="_blank"
+            style="text-decoration: underline"
+            >CC BY-NC 4.0</a
+          >
+          授权：可免费使用、分享和修改，须署名「铜匠实验室（https://lab.tongjiang.app）」，不得用于商业用途。
+        </div>
+        <div style="display: flex; gap: 16px">
+          <a href="https://lab.tongjiang.app" target="_blank" rel="noopener"
+            >官方站点</a
+          >
+          <a href="THIRD_PARTY_NOTICES.md" target="_blank">第三方许可声明</a>
+          <a href="catalog.json" target="_blank">catalog.json</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const SUBJECT_META = {
+        phys: { label: "物理", cls: "subj-phys" },
+        chem: { label: "化学", cls: "subj-chem" },
+        bio: { label: "生物", cls: "subj-bio" },
+        geo: { label: "地理", cls: "subj-geo" },
+      };
+
+      const HERO_SAMPLES = [
+        "circulation-step",
+        "photoelectric-step",
+        "haber-step",
+        "impulse-step",
+      ];
+
+      const FEATURED_SLUGS = ["circulation-step", "electrolysis-step"];
+
+      let allCourses = [];
+      let activeSubject = "all";
+      let searchQuery = "";
+
+      const courseGrid = document.getElementById("course-grid");
+      const featuredGrid = document.getElementById("featured-grid");
+      const libraryStatus = document.getElementById("library-status");
+      const searchInput = document.getElementById("search-input");
+      const previewSelect = document.getElementById("preview-select");
+      const heroIframe = document.getElementById("hero-iframe");
+      const previewOpen = document.getElementById("preview-open");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderCounts(courses) {
+        const counts = { all: courses.length, phys: 0, chem: 0, bio: 0, geo: 0 };
+        for (const c of courses) {
+          if (counts[c.subject] !== undefined) counts[c.subject]++;
+        }
+        document.getElementById("stat-total").textContent = counts.all;
+        for (const key of Object.keys(counts)) {
+          const tabEl = document.getElementById(`tab-count-${key}`);
+          if (tabEl) tabEl.textContent = counts[key];
+          const cardEl = document.getElementById(`card-count-${key}`);
+          if (cardEl) cardEl.textContent = `${counts[key]} 门`;
+        }
+      }
+
+      function renderPreviewSelector(courses) {
+        const sampleCourses = HERO_SAMPLES.map((slug) =>
+          courses.find((c) => c.slug === slug)
+        ).filter(Boolean);
+
+        const list = sampleCourses.length ? sampleCourses : courses.slice(0, 4);
+        previewSelect.innerHTML = list
+          .map(
+            (c) =>
+              `<option value="${escapeHtml(c.slug)}">${escapeHtml(
+                SUBJECT_META[c.subject]?.label || c.subject
+              )} · ${escapeHtml(c.title)}</option>`
+          )
+          .join("");
+
+        if (list[0]) {
+          heroIframe.src = list[0].file;
+          previewOpen.href = `course.html?slug=${encodeURIComponent(list[0].slug)}`;
+        }
+
+        previewSelect.addEventListener("change", () => {
+          const slug = previewSelect.value;
+          const selected = courses.find((c) => c.slug === slug);
+          if (!selected) return;
+          heroIframe.src = selected.file;
+          previewOpen.href = `course.html?slug=${encodeURIComponent(slug)}`;
+        });
+      }
+
+      function renderFeatured(courses) {
+        const featured = FEATURED_SLUGS.map((slug) =>
+          courses.find((c) => c.slug === slug)
+        ).filter(Boolean);
+        const list = featured.length ? featured : courses.slice(0, 2);
+
+        featuredGrid.innerHTML = list
+          .map((c) => {
+            const meta = SUBJECT_META[c.subject] || { label: c.subject, cls: "" };
+            return `
+              <article class="featured-card">
+                <a class="featured-cover" href="course.html?slug=${encodeURIComponent(c.slug)}">
+                  <img src="${escapeHtml(c.cover)}" alt="${escapeHtml(c.title)}" loading="lazy" />
+                </a>
+                <div class="featured-body">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                      <span class="subject-tag ${meta.cls}">${meta.label}</span>
+                      <span style="font-size:12px;color:var(--text-muted);font-weight:600;">${escapeHtml(c.type)} · ${c.steps.length} 步</span>
+                    </div>
+                    <h3 class="course-title" style="font-size:19px;margin-bottom:6px;">
+                      <a href="course.html?slug=${encodeURIComponent(c.slug)}">${escapeHtml(c.title)}</a>
+                    </h3>
+                    <p class="course-question">${escapeHtml(c.question)}</p>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <a class="btn btn-primary btn-sm" href="course.html?slug=${encodeURIComponent(c.slug)}">▶ 开始上课</a>
+                    <a class="btn btn-outline btn-sm" href="${escapeHtml(c.file)}" target="_blank">全屏打开</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderCourses() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = allCourses.filter((c) => {
+          if (activeSubject !== "all" && c.subject !== activeSubject) return false;
+          if (!q) return true;
+          const haystack = [
+            c.title,
+            c.question,
+            c.type,
+            c.slug,
+            ...(c.textbook || []),
+            ...(c.steps || []),
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        libraryStatus.textContent = `当前显示 ${filtered.length} / ${allCourses.length} 门课程 · 对齐人教版（2019）高中教材`;
+
+        if (!filtered.length) {
+          courseGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              没有找到匹配「${escapeHtml(searchQuery)}」的课程，请尝试更换关键词或切换学科。
+            </div>
+          `;
+          return;
+        }
+
+        courseGrid.innerHTML = filtered
+          .map((c) => {
+            const meta = SUBJECT_META[c.subject] || { label: c.subject, cls: "" };
+            const textbook = (c.textbook && c.textbook[0]) || "";
+            return `
+              <article class="course-card">
+                <a class="course-cover" href="course.html?slug=${encodeURIComponent(c.slug)}">
+                  <img src="${escapeHtml(c.cover)}" alt="${escapeHtml(c.title)}" loading="lazy" />
+                  <div class="course-cover-badges">
+                    <span class="subject-tag ${meta.cls}">${meta.label}</span>
+                    <span class="type-pill">${escapeHtml(c.type)}</span>
+                  </div>
+                </a>
+                <div class="course-body">
+                  <h3 class="course-title">
+                    <a href="course.html?slug=${encodeURIComponent(c.slug)}">${escapeHtml(c.title)}</a>
+                  </h3>
+                  <div class="course-textbook">${escapeHtml(textbook)}</div>
+                  <p class="course-question">${escapeHtml(c.question)}</p>
+                  <div class="course-footer">
+                    <span class="course-steps-meta">${c.steps.length} 个交互步骤</span>
+                    <div class="course-actions">
+                      <a
+                        class="btn btn-outline btn-sm"
+                        href="${escapeHtml(c.file)}"
+                        target="_blank"
+                        title="新标签页全屏打开"
+                      >全屏</a>
+                      <a
+                        class="btn btn-primary btn-sm"
+                        href="course.html?slug=${encodeURIComponent(c.slug)}"
+                      >▶ 开始上课</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function setSubject(subj) {
+        activeSubject = subj;
+        document.querySelectorAll("#subject-tabs .tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.subject === subj);
+        });
+        renderCourses();
+      }
+
+      document.getElementById("subject-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        setSubject(btn.dataset.subject);
+      });
+
+      document.querySelectorAll("[data-jump-subject]").forEach((card) => {
+        card.addEventListener("click", () => {
+          setSubject(card.dataset.jumpSubject);
+          document.getElementById("library").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderCourses();
+      });
+
+      fetch("catalog.json")
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          allCourses = data;
+          renderCounts(data);
+          renderPreviewSelector(data);
+          renderFeatured(data);
+          renderCourses();
+        })
+        .catch((err) => {
+          libraryStatus.textContent = `加载 catalog.json 失败：${err.message}`;
+        });
+    </script>
+  </body>
+</html>
+
