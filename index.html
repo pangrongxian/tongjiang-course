@@ -357,6 +357,36 @@
           </div>
         </div>
       </section>
+      <section class="douyin-section">
+        <div class="container">
+          <div class="douyin-banner">
+            <div>
+              <div class="douyin-badge">♪ 抖音创作者 · 胖猫AI</div>
+              <h2 class="douyin-title">
+                关注抖音号 <span>「胖猫AI」</span>，解锁更多 AI 与 3D 科技实战
+              </h2>
+              <p class="douyin-desc">
+                大 AI 时代即将到来，持续分享前沿 AI 工具、3D 可视化教学资源与高效数字创作玩法。欢迎扫码或搜索抖音号关注交流！
+              </p>
+              <div class="douyin-actions">
+                <button id="btn-copy-douyin" type="button" class="btn btn-primary btn-sm">
+                  复制抖音号
+                </button>
+                <span class="douyin-id-chip">抖音号：89936215673</span>
+              </div>
+            </div>
+
+            <div class="douyin-qr-card">
+              <img
+                src="/assets/douyin-pangmao-ai.jpg"
+                alt="抖音号 胖猫AI 二维码"
+                loading="lazy"
+              />
+              <div class="douyin-qr-caption">打开抖音扫一扫关注「胖猫AI」</div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer id="about" class="footer">
@@ -418,6 +448,17 @@
             showToast("已复制网站链接，可分享给老师和同学");
           } catch {
             showToast("请复制浏览器地址栏链接分享");
+          }
+        });
+
+      document
+        .getElementById("btn-copy-douyin")
+        .addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText("89936215673");
+            showToast("已复制抖音号：89936215673（胖猫AI）");
+          } catch {
+            showToast("抖音号：89936215673");
           }
         });
 
